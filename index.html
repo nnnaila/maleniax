@@ -1,0 +1,254 @@
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Yuffie - Goddess of Rot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caudex:ital,wght@0,400;0,700;1,400;1,700&family=IM+Fell+DW+Pica:ital@0;1&family=UnifrakturCook:wght@700&family=Vollkorn+SC:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin:0;
+      background:#0d0d0d;
+      overflow-x:hidden;
+      --bg1: #0d0d0d;
+      --bg2: #1a1a1a;
+      --bg3: #2b2b2b;
+      --lightbg: #e0d8c3;
+      --accent: #c68e2d; 
+      --accentRGB: 198, 142, 45;
+      --banner: url(https://u.cubeupload.com/zmonochrome/malenia.png);
+      --background: url(https://u.cubeupload.com/zmonochrome/4a9072a65c31465d89ab.png);
+      --bigtitle: UnifrakturCook, sans-serif;
+      --body: Caudex, serif;
+      --title2: Vollkorn SC, serif;
+    }
+
+    .nogator-banner {
+      height:600px;
+      backdrop-filter:brightness(75%) grayscale(0%);
+      position:relative;
+      z-index:1;
+      padding-top:45px;
+      background:linear-gradient(-25deg, transparent 35%, rgba(var(--accentRGB),.25));
+      overflow:hidden;
+    }
+
+    .nogator-banner-1 {
+      position:relative;
+      width:100%;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+    }
+    .nogator-banner-img {
+      position:relative;
+      z-index:1;
+      margin-top:-100px;
+    }
+    .nogator-banner-img div {
+      height:1000px;
+      width:775px;
+      background-image:var(--banner);
+      background-size:100%;
+      background-repeat:no-repeat;
+      margin-left:-785px;
+    }
+    .nogator-banner-square { margin:-5px 0 0 -150px; }
+    .nogator-banner-square h1 {
+      margin:0;
+      height:350px;
+      width:350px;
+      border:solid 1px var(--bg2);
+      display:block;
+      position:absolute;
+      opacity:.25;
+    }
+    .nogator-banner-square h2 {
+      margin:0;
+      height:350px;
+      width:350px;
+      border:solid 1px var(--bg3);
+      display:block;
+      position:absolute;
+      transform:rotate(45deg);
+    }
+    .nogator-banner-square h3 {
+      margin:75px 0 0 30px;
+      position:absolute;
+      font:165px var(--bigtitle);
+      color:var(--accent);
+      line-height:100px;
+      white-space:nowrap;
+      text-align:right;
+      pointer-events:none;
+    }
+    .nogator-banner-square h3 span {
+      display:block;
+      margin-right:-25px;
+      color:var(--lightbg);
+      font-size:45px;     
+      line-height:55px;   
+      font-style:italic;  
+    }
+    .nogator-banner-square h4 {
+      margin:235px 0 0 50px;
+      position:absolute;
+      font:700 italic 10px var(--title2);
+      line-height:14px;
+      color:#a62d2d;
+      text-transform:uppercase;
+      text-align:right;
+      width:228px;
+      letter-spacing:2px;
+    }
+    .nogator-banner-blurb {
+      width:400px;
+      position:absolute;
+      color:var(--lightbg);
+      margin:325px 0 0 135px;
+      text-align:justify;
+      font:14px var(--body);
+      line-height:22px;
+      letter-spacing:.35px;
+    }
+    .nogator-banner-blurb span {
+      display:block;
+      float:left;
+      height:200px;
+      width:20px;
+    }
+
+    /* Ascuas */
+    .embers {
+      position:absolute;
+      top:0; left:0;
+      width:100%; height:100%;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:2;
+    }
+    .ember {
+      position:absolute;
+      bottom:-20px;
+      background:radial-gradient(circle, #ffae42, #a62d2d 70%);
+      border-radius:50%;
+      animation: rise 6s linear infinite;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) translateX(0) scale(1); opacity:1; }
+      50% { transform: translateY(-350px) translateX(-10px) scale(0.8); opacity:0.7; }
+      100% { transform: translateY(-700px) translateX(10px) scale(0.5); opacity:0; }
+    }
+
+    /* Cenefa */
+    .cenefa {
+      width:100%;
+      height:40px;
+      background:url("https://u.cubeupload.com/zmonochrome/se.png") repeat-x center bottom;
+      background-size:auto 100%;
+    }
+
+    /* Reproductor mini */
+    #player {
+      position:fixed;
+      bottom:18px;
+      right:18px;
+      z-index:999;
+      background:var(--bg2);
+      border:1px solid var(--accent);
+      border-radius:50%;
+      width:35px;
+      height:35px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      cursor:pointer;
+      box-shadow:0 0 8px rgba(var(--accentRGB),0.5);
+      transition:all 0.3s ease;
+    }
+    #player:hover {
+      background:var(--bg3);
+      transform:scale(1.1);
+    }
+    #player.playing {
+      animation: glow 1.5s infinite alternate;
+    }
+    @keyframes glow {
+      from { box-shadow:0 0 6px rgba(var(--accentRGB),0.6); }
+      to   { box-shadow:0 0 14px rgba(var(--accentRGB),0.9); }
+    }
+    #player svg {
+      fill:var(--accent);
+      width:16px;
+      height:16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nogator-banner">
+    <div class="nogator-banner-1">
+      <div class="nogator-banner-img"><div></div></div>
+      <div class="nogator-banner-square">
+        <h1></h1><h2></h2>
+        <h3>yuffie<span>goddess of rot</span></h3>
+        <h4>this, she knows if nothing more, that waiting in the dark like destiny are those who kiss the dogs of war</h4>
+        <div class="nogator-banner-blurb">
+          <div>
+            She was standing all alone trying to find the words to say when every prayer she ever prayed was gone. And the dreams she's never owned are still safely tucked away. Until tomorrow, she just carries on.<br><br>
+            <span></span>
+            See the devil on the streets at night; see her running through the pouring rain; see her grinnin' 'neath the twisted light. "I'll be back again!" See the people standing in a row; see 'em nodding like a field of grain.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ascuas -->
+    <div class="embers"></div>
+  </div>
+
+  <!-- Cenefa al final del banner -->
+  <div class="cenefa"></div>
+
+  <!-- Reproductor -->
+  <div id="player">
+    <svg id="icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+  </div>
+  <audio id="audio" loop>
+    <source src="https://www.dropbox.com/scl/fi/osrcwca19xtx3zn9gyyn5/ELDEN-RING-OST-Malenia-Blade-of-Miquella-Boss-Theme-EXTENDED-VB8JgUqPJmk.mp3?rlkey=w54xu2rv8oo7d2ral38ihie1s&st=86u8yv7d&dl=1" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Generar más ascuas dinámicas
+    const embersContainer = document.querySelector('.embers');
+    for(let i=0; i<80; i++){  // duplicado de 40 → 80
+      let ember = document.createElement('div');
+      ember.classList.add('ember');
+      ember.style.left = Math.random()*100 + "%";
+      ember.style.animationDuration = (3+Math.random()*7)+"s"; 
+      ember.style.animationDelay = (Math.random()*6)+"s";
+      ember.style.opacity = 0.4 + Math.random()*0.6;
+      ember.style.width = ember.style.height = (2+Math.random()*5)+"px"; 
+      embersContainer.appendChild(ember);
+    }
+
+    // Reproductor
+    const player = document.getElementById("player");
+    const audio = document.getElementById("audio");
+    const icon = document.getElementById("icon");
+
+    let playing = false;
+    player.addEventListener("click", ()=>{
+      if(playing){
+        audio.pause();
+        icon.innerHTML = '<path d="M8 5v14l11-7z"/>'; // play
+        player.classList.remove("playing");
+      } else {
+        audio.play();
+        icon.innerHTML = '<path d="M6 19h4V5H6zm8-14v14h4V5z"/>'; // pause
+        player.classList.add("playing");
+      }
+      playing = !playing;
+    });
+  </script>
+
+</body>
+</html>
